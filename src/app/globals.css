@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { @apply bg-bg text-white antialiased; }
+
+.ring { position: relative; overflow: hidden; border-radius: 9999px; padding: 5px; }
+.ring::before, .ring::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 150%; height: 150%;
+  margin: -75% 0 0 -75%;
+  background: conic-gradient(transparent, transparent, transparent, #7cf03d);
+  animation: spin 10s linear infinite;
+}
+.ring::after { animation-delay: -5s; }
+@keyframes spin { to { transform: rotate(360deg); } }
